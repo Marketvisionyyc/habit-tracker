@@ -1,50 +1,71 @@
-# Welcome to your Expo app 👋
+# Habit Tracker
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A mobile habit-tracking app built with Expo and React Native. Check in daily, maintain streaks, take on timed challenges, and watch your progress grow.
 
-## Get started
+## Features
 
-1. Install dependencies
+- **Daily check-ins** — tap to log habits; volume habits (e.g. "Drink 8 glasses of water") track multiple reps per day
+- **Streaks** — consecutive days where every habit is completed
+- **Challenges** — pick a set of habits and a duration (3, 5, or 7 days); claim a reward when you finish
+- **Progress** — weekly bar chart and a 90-day calendar heatmap per habit
+- **History** — full log of past completions
+- **Reminders** — optional daily push notifications per habit and per to-do item
+- **Onboarding** — guided 3-step flow to pick starter habits and kick off a first challenge
 
-   ```bash
-   npm install
-   ```
+## Tech Stack
 
-2. Start the app
+| Layer | Library |
+|---|---|
+| Framework | Expo SDK 54 |
+| UI | React Native 0.81.5 + React 19 |
+| Routing | expo-router v6 (file-based) |
+| State | React Context + AsyncStorage |
+| Notifications | expo-notifications |
+| Animations | react-native-reanimated + expo-haptics |
 
-   ```bash
-   npx expo start
-   ```
+React Native New Architecture (Fabric + JSI) and the React Compiler are both enabled.
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Getting Started
 
 ```bash
-npm run reset-project
+npm install
+npm start        # opens Expo Dev Tools — choose iOS / Android / Web
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Requires [Node.js](https://nodejs.org) and the [Expo CLI](https://docs.expo.dev/get-started/installation/).  
+For device testing install [Expo Go](https://expo.dev/go) or run a local simulator/emulator.
 
-## Learn more
+## Project Structure
 
-To learn more about developing your project with Expo, look at the following resources:
+```
+app/
+  _layout.tsx             # root Stack + AppProvider + onboarding guard
+  (tabs)/                 # bottom-tab group (Today, Challenges, Progress, History)
+  onboarding.tsx          # first-launch flow
+  create-habit.tsx        # modal — new habit
+  edit-habit.tsx          # modal — edit habit
+  new-challenge.tsx       # modal — new challenge
+  challenge-complete.tsx  # modal — reward screen
+store/
+  index.tsx               # AppContext / AppProvider / useApp()
+  types.ts                # Habit, HabitLog, Challenge, Todo
+components/
+  habit-card.tsx
+  calendar-heatmap.tsx
+  celebration-overlay.tsx
+  all-done-overlay.tsx
+  time-wheel-picker.tsx
+hooks/
+  use-notifications.ts
+constants/
+  theme.ts                # Colors, Palette, Fonts, HABIT_ICONS
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Scripts
 
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npm run android      # Android emulator / device
+npm run ios          # iOS simulator / device
+npm run web          # browser
+npm run lint         # ESLint
+```

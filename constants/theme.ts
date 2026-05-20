@@ -1,41 +1,51 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
-
 import { Platform } from 'react-native';
-
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
 
 export const Colors = {
   light: {
     text: '#11181C',
-    background: '#fff',
-    tint: tintColorLight,
+    background: '#F9F9FF',
+    surface: '#FFFFFF',
+    card: '#EDE9FE',
+    tint: '#7C3AED',
     icon: '#687076',
     tabIconDefault: '#687076',
-    tabIconSelected: tintColorLight,
+    tabIconSelected: '#7C3AED',
+    border: '#E4E4F0',
+    subtext: '#6B7280',
   },
   dark: {
     text: '#ECEDEE',
-    background: '#151718',
-    tint: tintColorDark,
+    background: '#0A0A12',
+    surface: '#1E1E2E',
+    card: '#252540',
+    tint: '#8B5CF6',
     icon: '#9BA1A6',
     tabIconDefault: '#9BA1A6',
-    tabIconSelected: tintColorDark,
+    tabIconSelected: '#8B5CF6',
+    border: '#2D2D44',
+    subtext: '#9CA3AF',
   },
-};
+} as const;
+
+export const Palette = {
+  primary: '#7C3AED',
+  primaryLight: '#8B5CF6',
+  success: '#10B981',
+  successLight: '#34D399',
+  warning: '#F59E0B',
+  warningLight: '#FBBF24',
+  danger: '#EF4444',
+  confetti: ['#7C3AED', '#10B981', '#F59E0B', '#EF4444', '#EC4899', '#3B82F6', '#F97316', '#06B6D4'],
+  habitColors: ['#7C3AED', '#10B981', '#F59E0B', '#EF4444', '#EC4899', '#3B82F6', '#F97316', '#06B6D4'],
+} as const;
+
+export const HABIT_ICONS = ['💧', '🏃', '📚', '🧘', '🏋️', '😴', '🥗', '💻', '🎵', '🎨', '⭐', '❤️', '📝', '🌿', '❄️'];
 
 export const Fonts = Platform.select({
   ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
     sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
     serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
     rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
     mono: 'ui-monospace',
   },
   default: {
